@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДәрігерАИ — Белгілер бойынша ақпараттық болжам</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cobalt: #1B3A6B;
+    --cobalt-mid: #2A5298;
+    --teal: #4ECDC4;
+    --teal-light: #A8EDEA;
+    --white: #FFFFFF;
+    --bg: #F0F4F8;
+    --text: #1A202C;
+    --muted: #718096;
+    --border: #E2E8F0;
+    --danger: #C53030;
+    --danger-bg: #FFF5F5;
+    --danger-border: #FC8181;
+    --success-bg: #F0FFF4;
+    --card-shadow: 0 2px 16px rgba(27,58,107,0.10);
+    --card-shadow-lg: 0 6px 32px rgba(27,58,107,0.14);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--cobalt);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon {
+    width: 34px; height: 34px;
+    background: var(--teal);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .logo-text span { color: var(--teal); }
+  .header-tag {
+    background: rgba(78,205,196,0.15);
+    border: 1px solid rgba(78,205,196,0.3);
+    color: var(--teal-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-mid) 60%, #1a6b8a 100%);
+    padding: 64px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(78,205,196,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(78,205,196,0.15);
+    border: 1px solid rgba(78,205,196,0.3);
+    color: var(--teal-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--teal); display: block; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── EMERGENCY BANNER ── */
+  .emg-banner {
+    max-width: 860px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+  .emg-banner-inner {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger-border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  .emg-banner-inner .icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+  .emg-banner-inner strong { color: var(--danger); display: block; margin-bottom: 3px; }
+  .emg-banner-inner p { color: #742a2a; line-height: 1.6; }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding: 0 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow-lg);
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 20px 24px 16px;
+  }
+  .card-head.blue { background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt-mid) 100%); }
+  .card-head.green { background: linear-gradient(90deg, #0F6E56 0%, #1a7a68 100%); }
+  .card-head h2 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+  }
+  .card-head p { color: rgba(255,255,255,0.6); font-size: 12px; }
+  .card-body { padding: 24px; }
+
+  /* ── FORM ── */
+  .field { margin-bottom: 18px; }
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cobalt);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 7px;
+  }
+  .field-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .field-req { color: var(--danger); }
+  textarea, input[type="number"], input[type="text"], select {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    resize: vertical;
+  }
+  textarea:focus, input:focus, select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(78,205,196,0.18);
+    background: #fff;
+  }
+  textarea { min-height: 76px; }
+  .field-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--cobalt);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 6px;
+    transition: opacity 0.15s, transform 0.12s;
+  }
+  .submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* ── RESULT PANEL ── */
+  .result-body {
+    padding: 24px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+  }
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+  .empty-icon {
+    width: 64px; height: 64px;
+    background: var(--bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .empty-state h3 { font-size: 15px; color: var(--text); font-weight: 600; }
+  .empty-state p { font-size: 13px; max-width: 220px; line-height: 1.6; }
+
+  .loading-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .pulse-wrap { position: relative; width: 56px; height: 56px; }
+  .pulse-r { position: absolute; inset: 0; border-radius: 50%; border: 2.5px solid var(--teal); animation: pR 1.8s ease-out infinite; }
+  .pulse-r:nth-child(2) { animation-delay: .55s; }
+  .pulse-r:nth-child(3) { animation-delay: 1.1s; }
+  .pulse-c { position: absolute; inset: 28%; background: var(--teal); border-radius: 50%; }
+  @keyframes pR { 0%{transform:scale(.35);opacity:1} 100%{transform:scale(1.7);opacity:0} }
+  .loading-state p { font-weight: 600; color: var(--cobalt); font-size: 14px; }
+  .loading-state span { font-size: 12px; color: var(--muted); }
+
+  .ai-response { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .disclaimer {
+    background: #fffbeb;
+    border: 1px solid #f6d860;
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 12px;
+    color: #744210;
+    line-height: 1.6;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .response-text {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--text);
+    white-space: pre-wrap;
+    flex: 1;
+  }
+  .reset-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    align-self: flex-start;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .reset-btn:hover { border-color: var(--teal); color: var(--cobalt); }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cobalt);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .section-sub { text-align: center; color: var(--muted); font-size: 13.5px; margin-bottom: 28px; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .step {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .step:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-lg); }
+  .step-ico {
+    width: 52px; height: 52px;
+    background: var(--cobalt);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin: 0 auto 14px;
+  }
+  .step h3 { font-size: 14px; font-weight: 600; color: var(--cobalt); margin-bottom: 7px; }
+  .step p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ── EMERGENCY MODAL ── */
+  .emg-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .emg-overlay.show { opacity: 1; pointer-events: all; }
+  .emg-modal {
+    background: var(--white);
+    border-radius: var(--radius);
+    max-width: 440px; width: 100%;
+    overflow: hidden;
+    transform: scale(0.94);
+    transition: transform 0.2s;
+  }
+  .emg-overlay.show .emg-modal { transform: scale(1); }
+  .emg-top { background: #C53030; padding: 22px; text-align: center; }
+  .emg-top .big { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+  .emg-top h2 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.4rem; }
+  .emg-body { padding: 22px; }
+  .emg-body > p { font-size: 13.5px; color: var(--text); line-height: 1.7; margin-bottom: 16px; }
+  .emg-phone {
+    background: var(--danger-bg);
+    border: 1.5px solid var(--danger-border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .emg-phone .ph-lbl { font-size: 11px; color: var(--danger); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+  .emg-phone .ph-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--danger); font-weight: 700; display: block; }
+  .emg-close {
+    width: 100%;
+    background: #C53030;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 13px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cobalt);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 26px 24px;
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.88); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 780px) {
+    .main { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .row2 { grid-template-columns: 1fr; }
+    .hero-stats { gap: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">⚕️</div>
+      <span class="logo-text">Дәрігер<span>АИ</span></span>
+    </a>
+    <div class="header-tag">Ақпараттық болжам</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🤖 Жасанды интеллект • Медициналық ақпарат</div>
+  <h1>Белгілеріңізді <em>бірге түсінейік</em></h1>
+  <p>Белгілеріңізді сипаттаңыз — AI оларды талдап, мүмкін себептерін түсіндіреді. Бұл дәрігерді алмастырмайды, бірақ дұрыс маманды табуға көмектеседі.</p>
+  <div class="hero-stats">
+    <div><span class="stat-num">7 000+</span><span class="stat-lbl">Медициналық жағдай</span></div>
+    <div><span class="stat-num">24/7</span><span class="stat-lbl">Қолжетімді</span></div>
+    <div><span class="stat-num">100%</span><span class="stat-lbl">Тегін</span></div>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div class="emg-banner">
+  <div class="emg-banner-inner">
+    <span class="icon">🚨</span>
+    <div>
+      <strong>Өміріңізге қауіп төнсе — дереу жедел жәрдем шақырыңыз!</strong>
+      <p>Тұншығу, кеуде ауруы, естен тану, қатты қан кету, инсульт белгілері болса — <strong>103</strong> немесе <strong>112</strong> нөміріне қоңырау шалыңыз. Осы сайтты пайдаланбаңыз.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- FORM CARD -->
+  <div class="card">
+    <div class="card-head blue">
+      <h2>📝 Белгілеріңізді сипаттаңыз</h2>
+      <p>Мүмкіндігінше толық жазыңыз — нәтиже дәлірек болады</p>
+    </div>
+    <div class="card-body">
+
+      <div class="field">
+        <div class="field-label"><span class="field-dot"></span> Басты белгілер <span class="field-req">*</span></div>
+        <textarea id="f-main" placeholder="Мысалы: бас ауырады, температура 38°C, жөтел, тамақ ауырады..."></textarea>
+        <div class="field-hint">Ең маңызды белгілерді алдымен жазыңыз</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span class="field-dot"></span> Қашаннан бері? <span class="field-req">*</span></div>
+        <div class="row2">
+          <input type="number" id="f-dn" placeholder="Мысалы: 3" min="1">
+          <select id="f-du">
+            <option value="сағат">Сағат</option>
+            <option value="күн" selected>Күн</option>
+            <option value="апта">Апта</option>
+            <option value="ай">Ай</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span class="field-dot"></span> Қосымша шағымдар</div>
+        <textarea id="f-extra" placeholder="Ұйқы бұзылды, тәбет жоқ, жүрек айнуы, бас айналады..." style="min-height:64px"></textarea>
+        <div class="field-hint">Байқаған кез-келген өзгерістерді жазыңыз</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span class="field-dot"></span> Жас және жыныс <span class="field-req">*</span></div>
+        <div class="row2">
+          <input type="number" id="f-age" placeholder="Жасыңыз (мысалы: 35)" min="1" max="120">
+          <select id="f-gen">
+            <option value="">Жыныс</option>
+            <option value="ер">Ер</option>
+            <option value="әйел">Әйел</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span class="field-dot"></span> Созылмалы аурулар немесе дәрілер</div>
+        <input type="text" id="f-chr" placeholder="Мысалы: қант диабеті, гипертония, аллергия...">
+      </div>
+
+      <button class="submit-btn" id="analyze-btn" onclick="analyze()">
+        🔍 Белгілерді талдау
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT CARD -->
+  <div class="card">
+    <div class="card-head green">
+      <h2>🩺 AI Талдауы</h2>
+      <p>Белгілеріңізге негізделген ақпараттық болжам</p>
+    </div>
+    <div class="result-body" id="result-body">
+      <div class="empty-state">
+        <div class="empty-icon">🩺</div>
+        <h3>Нәтиже осында шығады</h3>
+        <p>Сол жақтағы форманы толтырып, талдау батырмасын басыңыз.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <h2 class="section-title">Қалай жұмыс істейді?</h2>
+  <p class="section-sub">Үш қадамда белгілеріңізді түсініңіз</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-ico">✍️</div>
+      <h3>Белгілерді сипаттаңыз</h3>
+      <p>Қалай сезінетіндігіңізді, белгілердің қашаннан бері байқалатынын және жасыңызды жазыңыз.</p>
+    </div>
+    <div class="step">
+      <div class="step-ico">🤖</div>
+      <h3>AI талдайды</h3>
+      <p>Жасанды интеллект медициналық білімге сүйеніп, белгілеріңізге сәйкес ақпарат береді.</p>
+    </div>
+    <div class="step">
+      <div class="step-ico">👨‍⚕️</div>
+      <h3>Маманға қаралыңыз</h3>
+      <p>Нәтижені алып, қай маманға барудың орынды екенін біліп, дәрігерге хабарласыңыз.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>ДәрігерАИ</strong> — бұл медициналық диагноз емес, ақпараттық қызмет.<br>
+  Кез-келген медициналық мәселе үшін лицензиялы дәрігерге қаралыңыз.<br><br>
+  Жедел жәрдем: <strong>103</strong> &nbsp;|&nbsp; Жалпы шұғыл: <strong>112</strong>
+</footer>
+
+<!-- EMERGENCY MODAL -->
+<div class="emg-overlay" id="emg-overlay" onclick="closeEmg(event)">
+  <div class="emg-modal" onclick="event.stopPropagation()">
+    <div class="emg-top">
+      <span class="big">🚨</span>
+      <h2>Дереу жедел жәрдем шақырыңыз!</h2>
+    </div>
+    <div class="emg-body">
+      <p>Сіз сипаттаған белгілер <strong>өмірге қауіп төндіруі мүмкін</strong>. Бұл сайтты пайдаланбаңыз — дереу жедел жәрдемге қоңырау шалыңыз.</p>
+      <div class="emg-phone">
+        <div class="ph-lbl">Жедел жәрдем нөмірі</div>
+        <span class="ph-num">📞 103</span>
+        <div class="ph-lbl" style="margin-top:6px">немесе жалпы шұғыл: 112</div>
+      </div>
+      <button class="emg-close" onclick="closeEmg()">Түсіндім, жедел жәрдем шақырамын</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CLAUDE_API = "https://api.anthropic.com/v1/messages";
+
+const EMG_KW = [
+  'тұншығ','дем алу қиын','дем ала алмай','кеуде ауыр','жүрек тұсы ауыр',
+  'жүрек ауыр','естен тан','есімді жоғалт','қатты қан кет','инсульт',
+  'паралич','тіл байлан','сөйлей алмай','бет қисай','жедел ауырсын',
+  'жүрек соғуы тоқт','ауаны жұта алмай'
+];
+
+function isEmg(txt){ return EMG_KW.some(k => txt.toLowerCase().includes(k)); }
+function showEmg(){ document.getElementById('emg-overlay').classList.add('show'); }
+function closeEmg(e){
+  if(!e || e.target === document.getElementById('emg-overlay'))
+    document.getElementById('emg-overlay').classList.remove('show');
+}
+
+function setResult(html){
+  document.getElementById('result-body').innerHTML = html;
+}
+
+function showLoading(){
+  setResult(`
+    <div class="loading-state">
+      <div class="pulse-wrap">
+        <div class="pulse-r"></div><div class="pulse-r"></div><div class="pulse-r"></div>
+        <div class="pulse-c"></div>
+      </div>
+      <p>Белгілер талдануда...</p>
+      <span>AI медициналық білімді тексеруде</span>
+    </div>`);
+}
+
+function showAnswer(txt){
+  setResult(`
+    <div class="ai-response">
+      <div class="disclaimer">
+        ⚠️&nbsp; Мен дәрігер емеспін және менің жауабым медициналық диагноз емес.
+        Бұл тек ақпараттық сипаттағы болжам. Нақты диагноз үшін маманға қаралыңыз.
+      </div>
+      <div class="response-text" id="resp-txt"></div>
+      <button class="reset-btn" onclick="resetResult()">🔄 Жаңа сұраныс</button>
+    </div>`);
+
+  const el = document.getElementById('resp-txt');
+  let i = 0;
+  (function type(){
+    if(i < txt.length){ el.textContent += txt[i++]; setTimeout(type, 9); }
+  })();
+}
+
+function showError(msg){
+  setResult(`
+    <div class="empty-state">
+      <div class="empty-icon">❌</div>
+      <h3>Қате орын алды</h3>
+      <p>${msg}</p>
+      <button class="reset-btn" onclick="resetResult()">🔄 Қайталап көру</button>
+    </div>`);
+}
+
+function resetResult(){
+  setResult(`
+    <div class="empty-state">
+      <div class="empty-icon">🩺</div>
+      <h3>Нәтиже осында шығады</h3>
+      <p>Сол жақтағы форманы толтырып, талдау батырмасын басыңыз.</p>
+    </div>`);
+}
+
+async function analyze(){
+  const main  = document.getElementById('f-main').value.trim();
+  const age   = document.getElementById('f-age').value.trim();
+  const extra = document.getElementById('f-extra').value.trim();
+  const dn    = document.getElementById('f-dn').value.trim();
+  const du    = document.getElementById('f-du').value;
+  const gen   = document.getElementById('f-gen').value;
+  const chr   = document.getElementById('f-chr').value.trim();
+
+  if(!main){ document.getElementById('f-main').focus(); return; }
+  if(!age){  document.getElementById('f-age').focus();  return; }
+
+  if(isEmg(main + ' ' + extra)){ showEmg(); return; }
+
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Талдануда...';
+  showLoading();
+
+  const dur = dn ? dn + ' ' + du : 'белгісіз';
+
+  const systemPrompt = `Сен — қазақ тілінде жауап беретін медициналық ақпараттық ассистентсің.
+ЕРЕЖЕЛЕР:
+1. "Сізде мына ауру бар" деме. "Сіздің белгілеріңіз мынадай жағдайларға тән болуы мүмкін" деп жаз.
+2. Дәрі-дәрмектерді нақты дозамен тағайындама.
+3. Өміріне қауіп белгілері болса — тек "Дереу жедел жәрдем шақырыңыз (103 немесе 112)!" де.
+4. Қарапайым, түсінікті қазақ тілінде жаз. Терминдерді жақшада түсіндір.
+5. Жауапты осы құрылыммен жаз:
+📋 Белгілерді бағалау
+🔍 Мүмкін себептер (2-4 нұсқа)
+👨‍⚕️ Ұсынылатын маман
+🏠 Үйде алғашқы шаралар
+⚠️ Қашан дереу дәрігерге барудың қажеттілігі`;
+
+  const userPrompt = `Пациент: ${age} жас${gen ? ', ' + gen : ''}\nБасты белгілер: ${main}\nҰзақтығы: ${dur}\nҚосымша: ${extra || 'жоқ'}\nСозылмалы: ${chr || 'жоқ'}\n\nОсы белгілерді талдап, ақпараттық болжам бер.`;
+
+  try {
+    const res = await fetch(CLAUDE_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+    const data = await res.json();
+    if(data.content && data.content[0] && data.content[0].text){
+      const txt = data.content[0].text;
+      if(isEmg(txt)) showEmg(); else showAnswer(txt);
+    } else {
+      showError(data.error?.message || 'Жауап алу мүмкін болмады. Қайталап көріңіз.');
+    }
+  } catch(e){
+    showError('API-ге қосылу мүмкін болмады.<br><br>'
+      + '<strong>Шешімі:</strong> Осы сайтты claude.ai-да артефакт ретінде ашыңыз — '
+      + 'тікелей HTML файл ретінде браузерде ашқанда CORS шектеуі API-ге кіруге жол бермейді.');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🔍 Белгілерді талдау';
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && e.key === 'Enter') analyze();
+});
+</script>
+
+</body>
+</html>
